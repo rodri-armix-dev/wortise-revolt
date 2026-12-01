@@ -16,6 +16,12 @@
 		position: fixed;
 		transition: transform .35s ease, visibility .35s;
 
+		:global([data-header-preparing]) &
+		{
+			transition: none;
+			visibility: hidden;
+		}
+
 		&[data-scrolled]
 		{
 			background: var(--color-background-page);

@@ -14,17 +14,18 @@ export interface MarqueeLogo {
 export interface Props {
 	logos: MarqueeLogo[];
 	label: string;
+	reveal?: boolean;
 }
 
-const { logos, label } = Astro.props;
+const { logos, label, reveal = false } = Astro.props;
 ---
 
-<div class="logo-marquee" role="group" aria-label={label}>
+<div class="logo-marquee" role="group" aria-label={label} data-reveal-group={reveal ? 'marquee' : undefined}>
 	<div class="logo-marquee__track">
 		{[false, true].map((duplicate) => (
 			<ul class:list={['logo-marquee__group', { 'logo-marquee__group--duplicate': duplicate }]} aria-hidden={duplicate ? 'true' : undefined}>
-				{logos.map((logo) => (
-					<li class:list={['logo-marquee__item', { 'logo-marquee__item--mirrored': logo.mirrored }]} data-logo={logo.id} style={{ '--logo-marquee-item-width': `${logo.width}px`, '--logo-marquee-item-height': `${logo.height}px` }}>
+				{logos.map((logo, index) => (
+					<li class:list={['logo-marquee__item', { 'logo-marquee__item--mirrored': logo.mirrored }]} data-logo={logo.id} data-reveal-item={reveal ? index.toString() : undefined} style={{ '--logo-marquee-item-width': `${logo.width}px`, '--logo-marquee-item-height': `${logo.height}px` }}>
 						<Image src={logo.src} alt={duplicate ? '' : logo.name} loading="eager" />
 					</li>
 				))}

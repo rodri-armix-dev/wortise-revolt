@@ -11,6 +11,12 @@
 		animation: logo-marquee-scroll 30s linear infinite;
 		display: flex;
 		width: max-content;
+
+		.logo-marquee[data-reveal-pending] &,
+		:global([data-reveal-preparing] [data-reveal-group='marquee']) &
+		{
+			animation-play-state: paused;
+		}
 	}
 
 	&__group

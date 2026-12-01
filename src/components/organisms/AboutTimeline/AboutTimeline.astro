@@ -14,26 +14,30 @@ interface TimelineItem {
 
 export interface Props {
 	items: readonly TimelineItem[];
+	reveal?: boolean;
 }
 
-const { items } = Astro.props;
+const { items, reveal = false } = Astro.props;
+const revealMarker = reveal ? '' : undefined;
 ---
 
 <div class="about-timeline" style={`--about-timeline-texture: url("${texture.src}")`}>
 	<div class="about-timeline__inner global-inner">
 		<ol class="about-timeline__list" data-about-timeline role="list">
 			{items.map(({ year, title, description, image }, index) => (
-				<li class="about-timeline__item">
-					<div class="about-timeline__image">
+				<li class="about-timeline__item" data-reveal-group={revealMarker}>
+					<div class="about-timeline__image" data-reveal-item={revealMarker}>
 						<Image {...image} />
 					</div>
 					<span class="about-timeline__dot" data-about-timeline-dot aria-hidden="true"></span>
 					<div class="about-timeline__content">
 						{year && (
-							<p class="about-timeline__year">{year}</p>
+							<p class="about-timeline__year" data-reveal-item={revealMarker}>{year}</p>
 						)}
-						<Heading html={title} tag="h2" size={{ s: 'title-md', l: 'display-sm', xl: 'display-lg' }} />
-						<div class="about-timeline__description">
+						<div class="about-timeline__heading" data-reveal-item={reveal ? 'lines' : undefined}>
+							<Heading html={title} tag="h2" size={{ s: 'title-md', l: 'display-sm', xl: 'display-lg' }} />
+						</div>
+						<div class="about-timeline__description" data-reveal-item={revealMarker}>
 							<Description html={description} size="normal" responsiveSize={{ l: 'large' }} />
 						</div>
 					</div>

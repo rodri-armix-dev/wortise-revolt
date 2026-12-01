@@ -59,7 +59,7 @@ const outlineLegend = [
 		</div>
 	)}
 	{first && (
-		<div class="ads-scroll__track hide-fixed-header" style={`--ads-scroll-count: ${items.length};`} data-ads-scroll-track data-phone-bounce>
+		<div class="ads-scroll__track hide-fixed-header" style={`--ads-scroll-count: ${items.length};`} data-ads-scroll-track data-phone-bounce data-reveal-excluded>
 			<span class="ads-scroll__bounce-marker ads-scroll__bounce-marker--appearance" data-bounce-marker="appearance" aria-hidden="true"></span>
 			<span class="ads-scroll__bounce-marker ads-scroll__bounce-marker--wait" data-bounce-marker="wait" aria-hidden="true"></span>
 			{items.map((_, index) => (

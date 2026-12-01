@@ -7,16 +7,17 @@ import type { WorldLocation } from '../../../data/world';
 
 export interface Props {
 	location: WorldLocation;
+	reveal?: boolean;
 }
 
-const { location } = Astro.props;
+const { location, reveal = false } = Astro.props;
 const ui = getUiText(Astro.currentLocale);
 const contactPath = getPagePath(getLocaleFromPath(Astro.url.pathname), 'contact');
 const contactHref = contactPath ? `${contactPath}?${new URLSearchParams({ office: location.id })}` : undefined;
 const zone = new Intl.DateTimeFormat('es', { timeZone: location.timeZone, timeZoneName: 'shortOffset' }).formatToParts(new Date()).find((part) => part.type === 'timeZoneName')?.value ?? location.timeZone;
 ---
 
-<article class="world-contact-card" aria-label={location.city}>
+<article class="world-contact-card" aria-label={location.city} data-reveal-item={reveal ? '' : undefined}>
 	<div class="world-contact-card__header">
 		<span class="world-contact-card__country">{location.country}</span>
 		<button class="world-contact-card__close" type="button" data-city-close aria-label={ui.closeCity}>

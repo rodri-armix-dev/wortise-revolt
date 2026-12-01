@@ -16,11 +16,11 @@ const { glossaryClearSearch } = getUiText(getLocaleFromPath(Astro.url.pathname))
 ---
 
 <section class="glossary-intro">
-	<div class="glossary-intro__inner global-inner">
+	<div class="glossary-intro__inner global-inner" data-reveal-group>
 		<div class="glossary-intro__text-block">
-			<TextBlock alignment="center" eyebrow={{ label: eyebrow }} heading={{ html: heading, tag: 'h1', size: { s: 'display-sm', l: 'display-xl' } }} description={{ html: description }} />
+			<TextBlock alignment="center" eyebrow={{ label: eyebrow }} heading={{ html: heading, tag: 'h1', size: { s: 'display-sm', l: 'display-xl' } }} description={{ html: description }} reveal="heading-lines" revealGroup={false} />
 		</div>
-		<div class="glossary-intro__search">
+		<div class="glossary-intro__search" data-reveal-item>
 			<label class="glossary-intro__field">
 				<span class="glossary-intro__icon">
 					<Icon name="search" />

@@ -9,15 +9,16 @@ export interface Props {
 }
 
 const { textBlock, image } = Astro.props;
+const reveal = textBlock.reveal ? '' : undefined;
 ---
 
 <section class="about-us-cover">
-	<div class="about-us-cover__inner global-inner">
+	<div class="about-us-cover__inner global-inner" data-reveal-group={reveal}>
 		<div class="about-us-cover__text-block">
-			<TextBlock {...textBlock} heading={textBlock.heading && { ...textBlock.heading, size: { s: 'title-lg', xl: 'display-xl' } }} />
+			<TextBlock {...textBlock} heading={textBlock.heading && { ...textBlock.heading, size: { s: 'title-lg', xl: 'display-xl' } }} revealGroup={false} />
 		</div>
 		{image && (
-			<div class="about-us-cover__media">
+			<div class="about-us-cover__media" data-reveal-item={reveal}>
 				<Image {...image} />
 			</div>
 		)}

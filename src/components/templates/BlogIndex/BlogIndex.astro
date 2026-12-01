@@ -24,12 +24,12 @@ const lead = getBlogCard(locale, 'programmatic-guaranteed');
 
 <div class="blog-index">
 	<section class="blog-index__cover" aria-labelledby="blog-heading">
-		<div class="blog-index__inner global-inner">
+		<div class="blog-index__inner global-inner" data-reveal-group>
 			<div class="blog-index__text-block">
-				<TextBlock {...blogIntro} heading={{ ...blogIntro.heading, size: { s: 'display-sm', l: 'display-xl' } }} />
+				<TextBlock {...blogIntro} heading={{ ...blogIntro.heading, size: { s: 'display-sm', l: 'display-xl' } }} reveal="heading-lines" revealGroup={false} />
 			</div>
 			{lead && (
-				<div class="blog-index__lead">
+				<div class="blog-index__lead" data-reveal-item>
 					<ArticleCard {...lead} variant="lead" />
 				</div>
 			)}
@@ -37,7 +37,7 @@ const lead = getBlogCard(locale, 'programmatic-guaranteed');
 	</section>
 	<BlogFeed id="featured-posts" title={ui.blogFeatured} locale={locale} cards={getBlogCards(locale, featuredPostIds)} />
 	<BlogFeed id="more-stories" title={ui.blogStories} locale={locale} cards={getBlogCards(locale, storyPostIds)} mode="stories" />
-	<CTA {...footerCTAVisuals} text={newsletterText}>
+	<CTA {...footerCTAVisuals} text={newsletterText} reveal>
 		<NewsletterForm slot="form" locale={locale} />
 	</CTA>
 </div>

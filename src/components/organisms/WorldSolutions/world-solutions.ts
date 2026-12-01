@@ -27,6 +27,11 @@ class WorldSolutions extends HTMLElement {
 		let projections: Projection[] = [];
 		const desktop = matchMedia(mediaQueries.l);
 		const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+		const updateCardPlacementState = () => {
+			const waiting = desktop.matches && !projections.length && !this.hasAttribute('data-map-fallback');
+			cards.forEach((card) => card.toggleAttribute('data-reveal-wait', waiting));
+		};
+		updateCardPlacementState();
 		const clamp = (value: number, min: number, max: number) => Math.max(min, Math.min(value, Math.max(min, max)));
 		const place = () => {
 			const mapRect = map.getBoundingClientRect();
@@ -68,7 +73,7 @@ class WorldSolutions extends HTMLElement {
 			card.dataset.cardOpen = String(visible);
 			card.inert = !visible;
 			card.setAttribute('aria-hidden', String(!visible));
-			if (reducedMotion.matches || (!visible && wasHidden)) {
+			if (reducedMotion.matches || (!visible && wasHidden) || (!initialized && card.hasAttribute('data-reveal-group'))) {
 				card.hidden = !visible;
 				return;
 			}
@@ -148,9 +153,11 @@ class WorldSolutions extends HTMLElement {
 				location.querySelector<HTMLElement>('.world-solutions__pill')?.style.removeProperty('left');
 			});
 			sync();
+			updateCardPlacementState();
 		}, { signal });
 		this.addEventListener('world-3d:project', (event) => {
 			const detail = (event as CustomEvent<{ positions: Projection[]; markerColor: string; markerSize: number; pulse: boolean }>).detail;
+			const firstProjection = !projections.length;
 			globeReady = true;
 			projections = detail.positions;
 			this.removeAttribute('data-map-fallback');
@@ -159,6 +166,7 @@ class WorldSolutions extends HTMLElement {
 			this.style.setProperty('--world-marker-size', String(detail.markerSize));
 			this.toggleAttribute('data-pulse-disabled', !detail.pulse);
 			place();
+			if (firstProjection) updateCardPlacementState();
 		}, { signal });
 		reducedMotion.addEventListener('change', () => {
 			if (!reducedMotion.matches) return;
@@ -168,7 +176,10 @@ class WorldSolutions extends HTMLElement {
 			});
 			this.cardAnimations.clear();
 		}, { signal });
-		desktop.addEventListener('change', place, { signal });
+		desktop.addEventListener('change', () => {
+			place();
+			updateCardPlacementState();
+		}, { signal });
 		this.resize = new ResizeObserver(place);
 		this.resize.observe(map);
 		cards.forEach((card) => this.resize?.observe(card));

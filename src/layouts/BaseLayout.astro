@@ -1,4 +1,5 @@
 ---
+import { revealAnimations } from '../../config/animations';
 import type { ComponentProps } from 'astro/types';
 import WhatsAppLink from '../components/molecules/WhatsAppLink/WhatsAppLink.astro';
 import type CTA from '../components/organisms/CTA/CTA.astro';
@@ -6,6 +7,7 @@ import { getSiteData } from '../data/site';
 import Footer from '../components/organisms/Footer/Footer.astro';
 import Header from '../components/organisms/Header/Header.astro';
 import type { Locale } from '../i18n/config';
+import RevealGroups from '../lib/reveal-groups/RevealGroups.astro';
 import '../styles/global.scss';
 
 export interface Props {
@@ -36,6 +38,7 @@ const CTAComponent = site.includeFooterCTA && footerCTA ? (await import('../comp
 		<link rel="icon" type="image/png" sizes="16x16" href={`${assetBase}favicon-16x16.png`} />
 		<link rel="apple-touch-icon" sizes="180x180" href={`${assetBase}apple-touch-icon.png`} />
 		<link rel="manifest" href={`${assetBase}site.webmanifest`} />
+		<RevealGroups enabled={revealAnimations} />
 		<script>
 			import '../i18n/preference';
 		</script>
@@ -46,7 +49,7 @@ const CTAComponent = site.includeFooterCTA && footerCTA ? (await import('../comp
 			<slot />
 		</main>
 		{CTAComponent && footerCTA && (
-			<CTAComponent {...footerCTA} />
+			<CTAComponent {...footerCTA} reveal />
 		)}
 		<Footer locale={locale} {...site.footer} />
 		{site.whatsapp && (

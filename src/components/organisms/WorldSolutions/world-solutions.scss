@@ -156,6 +156,11 @@
 		{
 			display: none;
 		}
+
+		&[data-reveal-wait]
+		{
+			visibility: hidden;
+		}
 	}
 
 	&__navigation

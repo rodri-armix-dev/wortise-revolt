@@ -4,14 +4,16 @@ import type { ComponentProps } from 'astro/types';
 
 export interface Props {
 	video: ComponentProps<typeof Video>;
+	reveal?: boolean;
 }
 
-const { video } = Astro.props;
+const { video, reveal = false } = Astro.props;
+const revealMarker = reveal ? '' : undefined;
 ---
 
 <section class="video-section" aria-label={video.label}>
-	<div class="video-section__inner global-inner">
-		<div class="video-section__media">
+	<div class="video-section__inner global-inner" data-reveal-group={revealMarker} data-reveal-prime={revealMarker}>
+		<div class="video-section__media" data-reveal-item={revealMarker}>
 			<Video {...video} />
 		</div>
 	</div>

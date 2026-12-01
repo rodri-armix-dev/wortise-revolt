@@ -22,15 +22,15 @@ const reel = Array.from(digits.repeat(4)).join('\n');
 ---
 
 <section class:list={['kpis', `kpis--${variant}`]}>
-	<div class="kpis__inner global-inner">
+	<div class="kpis__inner global-inner" data-reveal-group data-reveal-prime>
 		{textBlock && (
 			<div class="kpis__text-block">
-				<TextBlock {...textBlock} heading={textBlock.heading && { ...textBlock.heading, size: { s: 'title-lg', l: variant === 'vision' ? 'display-xl' : 'display-lg' } }} />
+				<TextBlock {...textBlock} heading={textBlock.heading && { ...textBlock.heading, size: { s: 'title-lg', l: variant === 'vision' ? 'display-xl' : 'display-lg' } }} reveal="heading-lines" revealGroup={false} />
 			</div>
 		)}
 		<div class="kpis__metrics">
 			<div class="kpis__line" aria-hidden="true"></div>
-			<dl class="kpis__items">
+			<dl class="kpis__items" data-reveal-item>
 				{items.map((item) => (
 					<div class="kpis__item" data-kpi={item.id}>
 						<dt class="kpis__label">{item.label}</dt>

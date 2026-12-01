@@ -5,6 +5,7 @@ for (const marquee of document.querySelectorAll<HTMLElement>('.logo-marquee')) {
 	const groups = [...marquee.querySelectorAll<HTMLElement>('.logo-marquee__group')];
 	const originals = [...(groups[0]?.children ?? [])] as HTMLElement[];
 	if (!track || groups.length !== 2 || !originals.length) continue;
+	const templates = originals.map((item) => item.cloneNode(true) as HTMLElement);
 
 	let repetitions = 0;
 	let frame = 0;
@@ -19,8 +20,8 @@ for (const marquee of document.querySelectorAll<HTMLElement>('.logo-marquee')) {
 			for (const group of groups) {
 				group.querySelectorAll('.logo-marquee__item--extra').forEach((item) => item.remove());
 				for (let copy = 1; copy < required; copy++) {
-					for (const original of originals) {
-						const item = original.cloneNode(true) as HTMLElement;
+					for (const template of templates) {
+						const item = template.cloneNode(true) as HTMLElement;
 						item.classList.add('logo-marquee__item--extra');
 						item.setAttribute('aria-hidden', 'true');
 						item.querySelectorAll('img').forEach((image) => { image.alt = ''; });

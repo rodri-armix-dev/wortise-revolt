@@ -18,9 +18,9 @@ const total = groups.reduce((count, group) => count + group.terms.length, 0);
 
 <section class="glossary-dictionary">
 	<div class="glossary-dictionary__inner global-inner">
-		<header class="glossary-dictionary__header">
-			<TextBlock eyebrow={{ label: eyebrow }} heading={{ html: heading, tag: 'h2', size: 'display-md' }} />
-			<p class="glossary-dictionary__summary">
+		<header class="glossary-dictionary__header" data-reveal-group>
+			<TextBlock eyebrow={{ label: eyebrow }} heading={{ html: heading, tag: 'h2', size: 'display-md' }} reveal="heading-lines" revealGroup={false} />
+			<p class="glossary-dictionary__summary" data-reveal-item>
 				<span data-glossary-count data-singular={glossaryTerm} data-plural={glossaryTerms}>{total} {total === 1 ? glossaryTerm : glossaryTerms}</span> · {updatedLabel}
 			</p>
 		</header>

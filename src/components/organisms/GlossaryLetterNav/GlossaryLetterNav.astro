@@ -14,9 +14,9 @@ const { eyebrow, heading, label, letters } = Astro.props;
 ---
 
 <section class="glossary-letter-nav" data-glossary-letter-nav>
-	<div class="glossary-letter-nav__inner global-inner">
-		<TextBlock eyebrow={{ label: eyebrow }} heading={{ html: heading, tag: 'h2', size: { s: 'display-sm', l: 'display-md' } }} />
-		<div class="glossary-letter-nav__index">
+	<div class="glossary-letter-nav__inner global-inner" data-reveal-group>
+		<TextBlock eyebrow={{ label: eyebrow }} heading={{ html: heading, tag: 'h2', size: { s: 'display-sm', l: 'display-md' } }} reveal="heading-lines" revealGroup={false} />
+		<div class="glossary-letter-nav__index" data-reveal-item>
 			<Eyebrow label={label} />
 			<ul class="glossary-letter-nav__letters">
 				{letters.map((letter) => (

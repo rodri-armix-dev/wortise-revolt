@@ -1,6 +1,7 @@
 class World3D extends HTMLElement {
 	private cleanup?: () => void;
 	private observer?: IntersectionObserver;
+	private entranceObserver?: IntersectionObserver;
 	private generation = 0;
 
 	connectedCallback() {
@@ -19,14 +20,22 @@ class World3D extends HTMLElement {
 			});
 		}, { rootMargin: `${window.innerHeight}px 0px` });
 		this.observer.observe(this);
+		this.entranceObserver = new IntersectionObserver(([entry], observer) => {
+			if (!entry.isIntersecting) return;
+			this.setAttribute('data-entered-view', '');
+			observer.disconnect();
+		});
+		this.entranceObserver.observe(this);
 	}
 
 	disconnectedCallback() {
 		this.generation++;
 		this.observer?.disconnect();
+		this.entranceObserver?.disconnect();
 		this.cleanup?.();
 		this.cleanup = undefined;
 		this.removeAttribute('data-ready');
+		this.removeAttribute('data-entered-view');
 	}
 
 	private async mount(generation: number) {

@@ -12,7 +12,7 @@ interface Certification {
 
 export interface Props {
 	id: string;
-	textBlock: Pick<ComponentProps<typeof TextBlock>, 'eyebrow'> & {
+	textBlock: Pick<ComponentProps<typeof TextBlock>, 'eyebrow' | 'reveal'> & {
 		heading: NonNullable<ComponentProps<typeof TextBlock>['heading']>;
 	};
 	items: Certification[];
@@ -20,16 +20,17 @@ export interface Props {
 
 const { id, textBlock, items } = Astro.props;
 const headingId = `${id}-heading`;
+const reveal = textBlock.reveal ? '' : undefined;
 ---
 
 <section class="certifications" id={id} aria-labelledby={headingId}>
-	<div class="certifications__inner global-inner">
+	<div class="certifications__inner global-inner" data-reveal-group={reveal} data-reveal-prime={reveal}>
 		<div class="certifications__text-block">
-			<TextBlock {...textBlock} heading={{ ...textBlock.heading, id: headingId, tag: 'h2', size: { s: 'title-lg', l: 'display-sm' } }} alignment="center" />
+			<TextBlock {...textBlock} heading={{ ...textBlock.heading, id: headingId, tag: 'h2', size: { s: 'title-lg', l: 'display-sm' } }} alignment="center" revealGroup={false} />
 		</div>
 		<ul class="certifications__list">
 			{items.map(({ title, description, badge, enlargeBadge }) => (
-				<li class="certifications__card">
+				<li class="certifications__card" data-reveal-item={reveal}>
 					<div class:list={['certifications__badge', { 'certifications__badge--enlarged': enlargeBadge }]}>
 						<Image src={badge} alt="" />
 					</div>

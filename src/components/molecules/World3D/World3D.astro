@@ -14,7 +14,9 @@ const { locations } = Astro.props;
 	<noscript>
 		<img class="world-3d__static-fallback" src={fallback} alt="" width="1440" height="703" loading="lazy" aria-hidden="true" />
 	</noscript>
-	<canvas class="world-3d__canvas" aria-hidden="true"></canvas>
+	<div class="world-3d__surface" aria-hidden="true">
+		<canvas class="world-3d__canvas"></canvas>
+	</div>
 </world-3d>
 
 <script>

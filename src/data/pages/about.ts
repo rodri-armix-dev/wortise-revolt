@@ -49,6 +49,7 @@ export const aboutPageData = {
 					},
 					textBlock: {
 						alignment: 'center',
+						reveal: 'heading-lines',
 						eyebrow: { label: contentES.hero.eyebrow },
 						heading: {
 							html: headingHtml(contentES.hero.title),
@@ -61,6 +62,7 @@ export const aboutPageData = {
 				type: 'about-history',
 				props: {
 					textBlock: {
+						reveal: 'heading-lines',
 						eyebrow: { label: contentES.history.eyebrow },
 						heading: { html: headingHtml(contentES.history.title), tag: 'h2', size: { s: 'title-lg', l: 'display-xl' } },
 					},
@@ -72,12 +74,16 @@ export const aboutPageData = {
 				props: {
 					variant: 'office',
 					label: contentES.team.label,
-					items: aboutGalleryItems,
+					items: aboutGalleryItems.map(({ image, ...item }) => ({
+						...item,
+						image: { ...image, loading: 'eager' as const, fetchpriority: 'low' as const },
+					})),
 				},
 			},
 			{
 				type: 'about-timeline',
 				props: {
+					reveal: true,
 					items: Object.entries({ origin: originImage, platform: platformImage, expansion: expansionImage, today: todayImage, next: nextImage }).map(([key, src]) => {
 						const item = contentES.timeline[key as keyof typeof contentES.timeline];
 						return {

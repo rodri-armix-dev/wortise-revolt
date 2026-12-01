@@ -1,0 +1,36 @@
+.reveal-line,
+.reveal-line-mask
+{
+	display: block;
+}
+
+[data-reveal-heading-active]
+{
+	position: relative;
+
+	> :first-child
+	{
+		opacity: 0;
+	}
+}
+
+.reveal-heading-copy
+{
+	display: block;
+	inset: 0;
+	pointer-events: none;
+	position: absolute;
+	white-space: nowrap;
+}
+
+@media (prefers-reduced-motion: no-preference)
+{
+	[data-reveal-preparing] [data-reveal-group],
+	[data-reveal-pending][data-reveal-prime]
+	{
+		&:not(:focus-within, [data-reveal-excluded] *)
+		{
+			opacity: 0;
+		}
+	}
+}

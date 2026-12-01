@@ -6,28 +6,29 @@ import Button from '../../atoms/Button/Button.astro';
 
 export interface Props {
 	id: string;
-	textBlock: Omit<ComponentProps<typeof TextBlock>, 'actions' | 'alignment' | 'responsiveAlignment'>;
+	textBlock: Omit<ComponentProps<typeof TextBlock>, 'actions' | 'alignment' | 'responsiveAlignment' | 'revealGroup'>;
 	items: (ComponentProps<typeof JobCard> & { id: string })[];
 	action: Pick<ComponentProps<typeof Button>, 'label' | 'href' | 'target'>;
 }
 
 const { id, textBlock, items, action } = Astro.props;
 const headingId = `${id}-heading`;
+const reveal = textBlock.reveal ? '' : undefined;
 ---
 
 <section class="recruiting-section" id={id} aria-labelledby={textBlock.heading ? headingId : undefined}>
-	<div class="recruiting-section__inner global-inner">
+	<div class="recruiting-section__inner global-inner" data-reveal-group={reveal} data-reveal-prime={reveal}>
 		<div class="recruiting-section__text-block">
-			<TextBlock {...textBlock} heading={textBlock.heading && { ...textBlock.heading, id: headingId, size: { s: 'title-lg', l: 'display-lg' } }} alignment="center" />
+			<TextBlock {...textBlock} heading={textBlock.heading && { ...textBlock.heading, id: headingId, size: { s: 'title-lg', l: 'display-lg' } }} alignment="center" revealGroup={false} />
 		</div>
 		<ul class="recruiting-section__list">
 			{items.map(({ id: itemId, ...item }) => (
-				<li class="recruiting-section__item" data-job-id={itemId}>
+				<li class="recruiting-section__item" data-job-id={itemId} data-reveal-item={reveal}>
 					<JobCard {...item} />
 				</li>
 			))}
 		</ul>
-		<div class="recruiting-section__action">
+		<div class="recruiting-section__action" data-reveal-item={reveal}>
 			<Button {...action} variant="primary" size="small" disabled={!action.href} />
 		</div>
 	</div>

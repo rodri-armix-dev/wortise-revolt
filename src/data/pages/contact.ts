@@ -17,6 +17,7 @@ export const contactPageData = {
 			type: 'contact-section',
 			props: {
 				intro: {
+					reveal: 'heading-lines',
 					eyebrow: { label: contentES.hero.eyebrow },
 					heading: { html: headingHtml(contentES.hero.title), tag: 'h1' },
 					description: { html: descriptionHtml(contentES.hero.description) },

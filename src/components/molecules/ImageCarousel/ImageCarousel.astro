@@ -11,16 +11,17 @@ export interface GalleryItem {
 export interface Props {
 	items: GalleryItem[];
 	label: string;
+	reveal?: boolean;
 }
 
-const { items, label } = Astro.props;
+const { items, label, reveal = false } = Astro.props;
 ---
 
 <image-carousel class="image-carousel">
-	<div class="image-carousel__viewport" role="region" aria-label={label} tabindex="0" data-carousel-viewport>
+	<div class="image-carousel__viewport" role="region" aria-label={label} tabindex="0" data-carousel-viewport data-reveal-group={reveal ? 'carousel' : undefined}>
 		<ul class="image-carousel__track" data-carousel-track>
 			{items.map((item) => (
-				<li class="image-carousel__item" data-gallery-item={item.id}>
+				<li class="image-carousel__item" data-gallery-item={item.id} data-reveal-item={reveal ? '' : undefined}>
 					<figure class="image-carousel__card">
 						<div class="image-carousel__media">
 							<Image {...item.image} />

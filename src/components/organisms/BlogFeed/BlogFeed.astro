@@ -15,15 +15,20 @@ export interface Props {
 }
 const { id, title, cards, locale, mode = 'featured' } = Astro.props;
 const ui = getUiText(locale);
+const storyGroup = mode === 'stories' ? '' : undefined;
 ---
 
 <blog-feed class:list={['blog-feed', `blog-feed--${mode}`]} data-mode={mode} data-loaded-label={ui.blogLoaded}>
 	<section class="blog-feed__inner global-inner" aria-labelledby={`${id}-heading`}>
-		<Heading html={title} id={`${id}-heading`} size={{ s: 'display-sm', l: 'display-md' }} />
-		<ul class="blog-feed__list" data-feed-list>
+		<div class="blog-feed__heading" data-reveal-group>
+			<div data-reveal-item="lines">
+				<Heading html={title} id={`${id}-heading`} size={{ s: 'display-sm', l: 'display-md' }} />
+			</div>
+		</div>
+		<ul class="blog-feed__list" data-feed-list data-reveal-group={mode === 'featured' ? 'carousel' : undefined} tabindex={mode === 'stories' ? -1 : undefined}>
 			{cards.map((card) => (
-				<li class="blog-feed__item" data-feed-item>
-					<ArticleCard {...card} variant={mode === 'stories' ? 'story' : 'featured'} />
+				<li class="blog-feed__item" data-feed-item data-reveal-group={storyGroup} data-reveal-prime={storyGroup} data-reveal-item={mode === 'featured' ? '' : undefined}>
+					<ArticleCard {...card} variant={mode === 'stories' ? 'story' : 'featured'} reveal={mode === 'stories'} />
 				</li>
 			))}
 		</ul>

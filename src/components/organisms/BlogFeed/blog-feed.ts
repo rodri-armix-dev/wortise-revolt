@@ -16,15 +16,20 @@ class BlogFeed extends HTMLElement {
 			let shown = 6;
 			items.forEach((item, index) => { item.hidden = index >= shown; });
 			more.hidden = false;
-			button.addEventListener('click', () => {
+			button.addEventListener('click', (event) => {
 				const first = items[shown];
 				const previous = shown;
+				const hadFocus = document.activeElement === button;
 				shown = Math.min(shown + 6, items.length);
 				items.forEach((item, index) => { item.hidden = index >= shown; });
 				more.hidden = shown >= items.length;
 				const status = this.querySelector<HTMLElement>('[data-feed-status]');
 				if (status) status.textContent = (this.dataset.loadedLabel ?? '').replace('{count}', String(shown - previous));
-				first?.querySelector('a')?.focus({ preventScroll: true });
+				if (event.detail === 0) {
+					first?.querySelector('a')?.focus({ preventScroll: true });
+				} else if (more.hidden && hadFocus) {
+					list.focus({ preventScroll: true });
+				}
 			}, { signal });
 			return;
 		}

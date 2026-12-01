@@ -43,7 +43,7 @@ function trackMobileProgress(track: HTMLElement, progress: HTMLElement) {
 
 const entrance = {
 	opacity: 0,
-	duration: 1.4,
+	duration: 0.9,
 	ease: CustomEase.create('process-timeline-entrance', '0.22, 1, 0.36, 1'),
 	clearProps: 'opacity,transform',
 };
@@ -87,9 +87,9 @@ media.add({
 			if (!observer) continue;
 
 			const timeline = gsap.timeline({ paused: true })
-				.from(cards, { ...entrance, y: 24, stagger: 0.7, immediateRender: true }, 0)
-				.to(progress, { scaleX: 1, duration: 2.8, ease: 'power1.inOut' }, 0)
-				.to(steps, { '--process-timeline-offset': '0px', duration: 1, ease: 'power1.inOut' }, 3.2);
+				.from(cards, { ...entrance, y: 24, stagger: 0.45, immediateRender: true }, 0)
+				.to(progress, { scaleX: 1, duration: 1.8, ease: 'power1.inOut' }, 0)
+				.to(steps, { '--process-timeline-offset': '0px', duration: 0.65, ease: 'power1.inOut' }, 2.1);
 
 			animations.set(sequence, timeline);
 			observer.observe(sequence);

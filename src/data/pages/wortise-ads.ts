@@ -44,6 +44,7 @@ export const wortiseAdsPageData = {
 				type: 'ads-cover',
 				props: {
 					textBlock: {
+						reveal: 'heading-lines',
 						heading: {
 							tag: 'h1',
 							html: headingHtml(contentES.hero.title),
@@ -117,7 +118,7 @@ export const wortiseAdsPageData = {
 					],
 				},
 			},
-			{ type: 'video-section', props: { video: wortiseVideos.es } },
+			{ type: 'video-section', props: { video: wortiseVideos.es, reveal: true } },
 		],
 	},
 	en: {
@@ -140,6 +141,7 @@ export const wortiseAdsPageData = {
 				type: 'ads-cover',
 				props: {
 					textBlock: {
+						reveal: 'heading-lines',
 						heading: {
 							tag: 'h1',
 							html: headingHtml(contentEN.hero.title),
@@ -217,6 +219,7 @@ export const wortiseAdsPageData = {
 				type: 'video-section',
 				props: {
 					video: wortiseVideos.en,
+					reveal: true,
 				},
 			},
 		],
@@ -241,6 +244,7 @@ export const wortiseAdsPageData = {
 				type: 'ads-cover',
 				props: {
 					textBlock: {
+						reveal: 'heading-lines',
 						heading: {
 							tag: 'h1',
 							html: headingHtml(contentPT.hero.title),
@@ -318,6 +322,7 @@ export const wortiseAdsPageData = {
 				type: 'video-section',
 				props: {
 					video: wortiseVideos.pt,
+					reveal: true,
 				},
 			},
 		],

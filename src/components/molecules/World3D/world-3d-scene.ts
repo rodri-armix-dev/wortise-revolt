@@ -232,6 +232,7 @@ export function createGlobe(host: HTMLElement, canvas: HTMLCanvasElement, points
 		if (pointer !== undefined && !rotationMotion.active()) host.dispatchEvent(new CustomEvent('world-3d:viewchange'));
 	};
 	const motion = matchMedia('(prefers-reduced-motion: reduce)');
+	let entranceComplete = false;
 	const projectCities = () => {
 		if (!canPresent() || failed) return;
 		camera.updateMatrixWorld();
@@ -252,7 +253,7 @@ export function createGlobe(host: HTMLElement, canvas: HTMLCanvasElement, points
 		rotationMotion.update(delta, motion.matches);
 		preserveLockedCoordinates();
 		if (wasRotating && !rotationMotion.active()) host.dispatchEvent(new CustomEvent('world-3d:viewchange'));
-		const moving = !paused && !motion.matches;
+		const moving = entranceComplete && !paused && !motion.matches;
 		if (moving) {
 			elapsed += delta * config.speed;
 		}
@@ -265,6 +266,13 @@ export function createGlobe(host: HTMLElement, canvas: HTMLCanvasElement, points
 		if (moving || rotationMotion.active()) frame = requestAnimationFrame(render);
 	};
 	const requestRender = () => { if (!frame && visible && !document.hidden && !failed) frame = requestAnimationFrame(render); };
+	const surface = canvas.parentElement;
+	const onEntranceEnd = (event: AnimationEvent) => {
+		if (event.target !== surface || event.animationName !== 'world-globe-fade-in') return;
+		entranceComplete = true;
+		requestRender();
+	};
+	surface?.addEventListener('animationend', onEntranceEnd);
 	const updateSurface = () => {
 		const useTexture = config.surface === 'blackmarble' && textureReady;
 		ocean.uniforms.uUseMap.value = useTexture;
@@ -333,6 +341,7 @@ export function createGlobe(host: HTMLElement, canvas: HTMLCanvasElement, points
 	};
 	const onVisibility = () => { if (document.hidden) { endDrag(); settleRotation(); } stop(); requestRender(); };
 	const onMotion = () => {
+		if (motion.matches && host.hasAttribute('data-entered-view')) entranceComplete = true;
 		const wasRotating = rotationMotion.active();
 		rotationMotion.update(0, motion.matches);
 		if (!rotationMotion.active()) { projectCities(); finishFocus(); }
@@ -483,6 +492,7 @@ export function createGlobe(host: HTMLElement, canvas: HTMLCanvasElement, points
 			canvas.removeEventListener('lostpointercapture', onPointerEnd);
 			canvas.removeEventListener('webglcontextlost', onContextLost);
 			canvas.removeEventListener('webglcontextrestored', onContextRestored);
+			surface?.removeEventListener('animationend', onEntranceEnd);
 			document.removeEventListener('visibilitychange', onVisibility);
 			motion.removeEventListener('change', onMotion);
 			geometries.forEach((geometry) => geometry.dispose());

@@ -13,19 +13,21 @@ export interface Props {
 	id: string;
 	heading: ComponentProps<typeof Heading>['html'];
 	items: readonly FaqItem[];
+	reveal?: boolean;
 }
 
-const { id, heading, items } = Astro.props;
+const { id, heading, items, reveal = false } = Astro.props;
+const revealMarker = reveal ? '' : undefined;
 ---
 
 <section id={id} class="faq-section" aria-labelledby={`${id}-heading`}>
-	<div class="faq-section__inner global-inner">
-		<div class="faq-section__heading">
+	<div class="faq-section__inner global-inner" data-reveal-group={revealMarker} data-reveal-prime={revealMarker}>
+		<div class="faq-section__heading" data-reveal-item={reveal ? 'lines' : undefined}>
 			<Heading id={`${id}-heading`} html={heading} tag="h2" size={{ s: 'title-lg', l: 'display-md' }} />
 		</div>
 		<div class="faq-section__items">
 			{items.map((item, index) => (
-				<details id={`${id}-${item.id}`} class="faq-section__item" name={id} open={index === 0}>
+				<details id={`${id}-${item.id}`} class="faq-section__item" name={id} open={index === 0} data-reveal-item={revealMarker}>
 					<summary class="faq-section__question">
 						{item.question}
 						<span class="faq-section__indicator" aria-hidden="true"></span>

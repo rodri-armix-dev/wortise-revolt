@@ -1,0 +1,43 @@
+---
+export interface Props {
+	enabled: boolean;
+}
+
+const { enabled } = Astro.props;
+---
+
+{enabled && (
+	<script is:inline>
+		const revealRoot = document.documentElement;
+		revealRoot.setAttribute('data-reveal-enabled', '');
+		if ('IntersectionObserver' in window && matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+			revealRoot.setAttribute('data-reveal-preparing', '');
+			addEventListener('pageshow', () => {
+				setTimeout(() => revealRoot.removeAttribute('data-reveal-preparing'), 1200);
+			}, { once: true });
+		}
+	</script>
+)}
+
+<script>
+	if (document.documentElement.hasAttribute('data-reveal-enabled') && document.querySelector('[data-reveal-group]')) {
+		let dispose: (() => void) | undefined;
+		void import('./index').then(({ initRevealGroups }) => {
+			const start = () => { dispose = initRevealGroups(); };
+			const navigation = performance.getEntriesByType('navigation')[0] as PerformanceNavigationTiming | undefined;
+			if (navigation?.type !== 'reload' && navigation?.type !== 'back_forward') {
+				start();
+				return;
+			}
+
+			const afterRestoration = () => requestAnimationFrame(() => requestAnimationFrame(start));
+			if (document.readyState === 'complete') afterRestoration();
+			else addEventListener('pageshow', afterRestoration, { once: true });
+		});
+		if (import.meta.hot) import.meta.hot.dispose(() => dispose?.());
+	}
+</script>
+
+<style is:global lang="scss">
+	@use './reveal-groups';
+</style>

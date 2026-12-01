@@ -9,16 +9,19 @@ export interface Props {
 }
 
 const { textBlock, columns } = Astro.props;
+const reveal = textBlock.reveal ? '' : undefined;
 ---
 
 <section class="about-history">
-	<div class="about-history__inner global-inner">
+	<div class="about-history__inner global-inner" data-reveal-group={reveal}>
 		<div class="about-history__text-block">
-			<TextBlock {...textBlock} />
+			<TextBlock {...textBlock} revealGroup={false} />
 		</div>
 		<div class="about-history__columns">
 			{columns.map((html) => (
-				<Description html={html} size="large" />
+				<div class="about-history__column" data-reveal-item={reveal}>
+					<Description html={html} size="large" />
+				</div>
 			))}
 		</div>
 	</div>

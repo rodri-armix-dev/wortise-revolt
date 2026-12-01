@@ -8,9 +8,10 @@ export interface Props {
 	items: ComponentProps<typeof ImageCarousel>['items'];
 	label: string;
 	variant?: 'team' | 'office';
+	reveal?: boolean;
 }
 
-const { textBlock, items, label, variant = 'team' } = Astro.props;
+const { textBlock, items, label, variant = 'team', reveal = false } = Astro.props;
 ---
 
 <image-gallery class:list={['image-gallery', `image-gallery--${variant}`]}>
@@ -22,7 +23,7 @@ const { textBlock, items, label, variant = 'team' } = Astro.props;
 		</div>
 	)}
 	<div class="image-gallery__carousel">
-		<ImageCarousel items={items} label={label} />
+		<ImageCarousel items={items} label={label} reveal={reveal} />
 	</div>
 </image-gallery>
 

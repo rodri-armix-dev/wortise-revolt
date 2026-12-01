@@ -19,12 +19,13 @@ export interface Props {
 	bordered?: boolean;
 	image?: ComponentProps<typeof BlogMedia>['image'];
 	variant?: 'featured' | 'story' | 'lead';
+	reveal?: boolean;
 }
 
-const { title, excerpt, author, date, category, href, locale, tone = 'neutral', featuredTone = tone, bordered = false, image, variant = 'featured' } = Astro.props;
+const { title, excerpt, author, date, category, href, locale, tone = 'neutral', featuredTone = tone, bordered = false, image, variant = 'featured', reveal = false } = Astro.props;
 ---
 
-<article class:list={['article-card', `article-card--${variant}`]}>
+<article class:list={['article-card', `article-card--${variant}`]} data-reveal-item={reveal ? '' : undefined}>
 	<a class="article-card__link" href={href}>
 		{variant !== 'lead' && (
 			<div class="article-card__media">

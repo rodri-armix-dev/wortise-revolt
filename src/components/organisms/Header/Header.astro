@@ -17,6 +17,21 @@ const MainMenu = fullComponents?.[0].default;
 const MobileMenu = fullComponents?.[1].default;
 ---
 
+{className?.split(/\s+/).includes('header--fixed') && (
+	<script is:inline>
+		{
+			const navigation = performance.getEntriesByType('navigation')[0];
+			if (scrollY > 0 || location.hash || navigation?.type === 'reload' || navigation?.type === 'back_forward') {
+				const root = document.documentElement;
+				root.setAttribute('data-header-preparing', '');
+				addEventListener('pageshow', () => {
+					setTimeout(() => root.removeAttribute('data-header-preparing'), 1500);
+				}, { once: true });
+			}
+		}
+	</script>
+)}
+
 <header class:list={['header', className, { 'header--compact': variant === 'compact' }]} data-header>
 	<div class="header__inner global-inner">
 		<div class="header__logo">

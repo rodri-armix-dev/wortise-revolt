@@ -61,6 +61,7 @@ export const advertisersPageData = {
 			props: {
 				textBlock: {
 					responsiveAlignment: { l: 'center' },
+					reveal: 'heading-lines',
 					eyebrow: { label: contentES.hero.eyebrow },
 					heading: { html: headingHtml(contentES.hero.title), tag: 'h1', size: { s: 'display-sm', l: 'display-xl' } },
 					description: { html: descriptionHtml(contentES.hero.description) },
@@ -77,9 +78,10 @@ export const advertisersPageData = {
 		}, {
 			type: 'advertisers-clients',
 			props: {
-				marquee: clientMarqueeES,
+				marquee: { ...clientMarqueeES, reveal: true },
 				textBlock: {
 					alignment: 'center',
+					reveal: 'heading-lines',
 					eyebrow: { label: contentES.clients.eyebrow },
 					heading: { html: headingHtml(contentES.clients.title), tag: 'h2', size: { s: 'title-lg', l: 'display-md' } },
 				},
@@ -89,6 +91,7 @@ export const advertisersPageData = {
 			props: {
 				textBlock: {
 					alignment: 'center',
+					reveal: 'heading-lines',
 					eyebrow: { label: audienceDemo.eyebrow },
 					heading: { html: headingHtml(audienceDemo.title), tag: 'h2', size: { s: 'title-md', l: 'display-md' } },
 					description: { html: descriptionHtml(audienceDemo.description) },

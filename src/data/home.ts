@@ -28,6 +28,7 @@ export const homeRecruitingModuleES = {
 	props: {
 		id: 'busquedas-activas',
 		textBlock: {
+			reveal: 'heading-lines',
 			eyebrow: { label: contentES.careers.eyebrow },
 			heading: { html: headingHtml(contentES.careers.title), tag: 'h2' },
 			description: {
@@ -67,6 +68,7 @@ export const homeData = {
 				type: 'hero',
 				props: {
 					content: {
+						reveal: 'heading-lines',
 						eyebrow: { label: contentES.hero.eyebrow },
 						heading: {
 							tag: 'h1',
@@ -84,7 +86,7 @@ export const homeData = {
 			},
 			{
 				type: 'logo-marquee',
-				props: clientMarqueeES,
+				props: { ...clientMarqueeES, reveal: true },
 			},
 			{
 				type: 'audience-sections',
@@ -120,6 +122,7 @@ export const homeData = {
 			{
 				type: 'world-solutions',
 				props: {
+				reveal: true,
 					locations: worldLocations,
 					content: {
 						eyebrow: { label: contentES.world.eyebrow },
@@ -153,6 +156,7 @@ export const homeData = {
 					label: contentES.team.label,
 					textBlock: {
 						alignment: 'center',
+						reveal: 'heading-lines',
 						eyebrow: { label: contentES.team.eyebrow },
 						heading: {
 							tag: 'h2',

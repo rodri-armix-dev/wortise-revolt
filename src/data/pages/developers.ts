@@ -37,7 +37,7 @@ export const developersPageData = {
 		},
 		footerCTA: {
 			...footerCTAVisuals,
-			marquee: clientMarqueeES,
+			marquee: { ...clientMarqueeES, reveal: true },
 			text: {
 				heading: { html: headingHtml(contentES.callToAction.title), tag: 'h2' },
 				description: { html: descriptionHtml(contentES.callToAction.description) },
@@ -52,6 +52,7 @@ export const developersPageData = {
 				props: {
 					textBlock: {
 						responsiveAlignment: { l: 'center' },
+						reveal: 'heading-lines',
 						eyebrow: { label: contentES.hero.eyebrow },
 						heading: {
 							html: headingHtml(contentES.hero.title),
@@ -85,6 +86,7 @@ export const developersPageData = {
 				props: {
 					id: 'certificaciones',
 					textBlock: {
+						reveal: 'heading-lines',
 						eyebrow: { label: contentES.certifications.eyebrow },
 						heading: { html: headingHtml(contentES.certifications.title) },
 					},
@@ -157,6 +159,7 @@ export const developersPageData = {
 					id: 'panel',
 					textBlock: {
 						alignment: 'center',
+						reveal: 'heading-lines',
 						eyebrow: { label: contentES.dashboard.eyebrow },
 						heading: {
 							html: headingHtml(contentES.dashboard.title),
@@ -192,6 +195,7 @@ export const developersPageData = {
 				type: 'process-timeline',
 				props: {
 					id: 'primer-pago',
+					reveal: true,
 					heading: headingHtml(contentES.firstPayment.title),
 					steps: firstPaymentSteps.map((id) => {
 						const step = contentES.firstPayment.steps[id];
@@ -203,6 +207,7 @@ export const developersPageData = {
 				type: 'faq-section',
 				props: {
 					id: 'preguntas-frecuentes',
+					reveal: true,
 					heading: headingHtml(contentES.faq.title),
 					items: Object.entries(contentES.faq.items).map(([id, item]) => ({
 						id,

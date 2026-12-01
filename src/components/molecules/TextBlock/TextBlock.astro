@@ -19,10 +19,12 @@ export interface Props {
 	};
 	alignment?: TextBlockAlignment;
 	responsiveAlignment?: ResponsiveValues<TextBlockAlignment>;
+	reveal?: 'stagger' | 'heading-lines';
+	revealGroup?: boolean;
 }
 
 const {
-	eyebrow, heading, description, actions,
+	eyebrow, heading, description, actions, reveal, revealGroup = true,
 	alignment = 'left', responsiveAlignment = {},
 } = Astro.props;
 
@@ -32,34 +34,35 @@ const hasDescription = Boolean(description?.html?.trim());
 const hasPrimary = Boolean(actions?.primary?.label?.trim());
 const hasSecondary = Boolean(actions?.secondary?.label?.trim());
 const hasContent = hasEyebrow || hasHeading || hasDescription || hasPrimary || hasSecondary;
+const revealItem = reveal ? '' : undefined;
 const responsiveClasses = Object.entries(responsiveAlignment).map(
 	([range, value]) => `text-block--${range}-${value}`,
 );
 ---
 
 {hasContent && (
-	<div class:list={['text-block', `text-block--${alignment}`, ...responsiveClasses]}>
+	<div class:list={['text-block', `text-block--${alignment}`, ...responsiveClasses]} data-reveal-group={revealGroup ? revealItem : undefined}>
 		{(hasEyebrow || hasHeading) && (
 			<div class="text-block__intro">
 				{hasEyebrow && eyebrow && (
-					<div class="text-block__eyebrow">
+				<div class="text-block__eyebrow" data-reveal-item={revealItem}>
 						<Eyebrow {...eyebrow} />
 					</div>
 				)}
 				{hasHeading && heading && (
-					<div class="text-block__heading">
+				<div class="text-block__heading" data-reveal-item={reveal === 'heading-lines' ? 'lines' : revealItem}>
 						<Heading {...heading} />
 					</div>
 				)}
 			</div>
 		)}
 		{hasDescription && description && (
-			<div class="text-block__description">
+			<div class="text-block__description" data-reveal-item={revealItem}>
 				<Description {...description} />
 			</div>
 		)}
 		{(hasPrimary || hasSecondary) && (
-			<div class="text-block__actions">
+			<div class="text-block__actions" data-reveal-item={revealItem}>
 				{hasPrimary && actions?.primary && (
 					<Button {...actions.primary} variant={actions.primary.variant ?? 'primary'} />
 				)}

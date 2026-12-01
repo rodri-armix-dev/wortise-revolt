@@ -10,17 +10,20 @@ export interface Props {
 }
 
 const { textBlock, demo, action } = Astro.props;
+const reveal = textBlock.reveal ? '' : undefined;
 ---
 
 <section class="advertisers-audience-demo">
-	<div class="advertisers-audience-demo__inner global-inner">
+	<div class="advertisers-audience-demo__inner global-inner" data-reveal-group={reveal}>
 		<div class="advertisers-audience-demo__text-block">
-			<TextBlock {...textBlock} />
+			<TextBlock {...textBlock} revealGroup={false} />
 		</div>
-		<div class="advertisers-audience-demo__frame">
+		<div class="advertisers-audience-demo__frame" data-reveal-item={reveal}>
 			<iframe class="advertisers-audience-demo__embed" src={demo.src} title={demo.title} loading="lazy"></iframe>
 		</div>
-		<Button {...action} />
+		<div class="advertisers-audience-demo__action" data-reveal-item={reveal}>
+			<Button {...action} />
+		</div>
 	</div>
 </section>
 

@@ -23,6 +23,15 @@ function scheduleScrollUpdate() {
 	scrollFrame ??= requestAnimationFrame(updateScrollState);
 }
 
+function settleRestoredHeader() {
+	// Scroll restoration can run after pageshow.
+	requestAnimationFrame(() => requestAnimationFrame(() => {
+		if (scrollFrame !== undefined) cancelAnimationFrame(scrollFrame);
+		updateScrollState();
+		document.documentElement.removeAttribute('data-header-preparing');
+	}));
+}
+
 function initializeHeaders() {
 	scheduleScrollUpdate();
 	for (const header of document.querySelectorAll<HTMLElement>('[data-header]')) {
@@ -42,6 +51,12 @@ function initializeHeaders() {
 
 initializeHeaders();
 document.addEventListener('astro:page-load', initializeHeaders);
-window.addEventListener('pageshow', scheduleScrollUpdate);
+if (document.readyState === 'complete') settleRestoredHeader();
+window.addEventListener('pageshow', settleRestoredHeader);
+window.addEventListener('pagehide', (event) => {
+	if (event.persisted && document.querySelector('[data-header].header--fixed')) {
+		document.documentElement.setAttribute('data-header-preparing', '');
+	}
+});
 window.addEventListener('resize', scheduleScrollUpdate);
 window.addEventListener('scroll', scheduleScrollUpdate, { passive: true });

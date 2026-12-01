@@ -13,15 +13,18 @@ export interface Props {
 	id: string;
 	heading: ComponentProps<typeof Heading>['html'];
 	steps: readonly Step[];
+	reveal?: boolean;
 }
 
-const { id, heading, steps } = Astro.props;
+const { id, heading, steps, reveal = false } = Astro.props;
 ---
 
 <section id={id} class="process-timeline" data-process-timeline>
 	<div class="process-timeline__inner global-inner">
-		<div class="process-timeline__heading">
-			<Heading html={heading} tag="h2" size={{ s: 'title-lg', l: 'display-md' }} />
+		<div class="process-timeline__heading" data-reveal-group={reveal ? '' : undefined}>
+			<div data-reveal-item={reveal ? 'lines' : undefined}>
+				<Heading html={heading} tag="h2" size={{ s: 'title-lg', l: 'display-md' }} />
+			</div>
 		</div>
 		<div class="process-timeline__sequence">
 			<div class="process-timeline__track" aria-hidden="true">

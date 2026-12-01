@@ -8,13 +8,14 @@ export interface Props {
 }
 
 const { textBlock } = Astro.props;
+const reveal = textBlock.reveal ? '' : undefined;
 ---
 
 <section class="ads-cover">
 	<div class="ads-cover__inner global-inner">
-		<div class="ads-cover__text-block">
-			<div class="ads-cover__logo" role="img" aria-label="Wortise Ads" style={{ backgroundImage: `url(${adsLogo.src})` }}></div>
-			<TextBlock {...textBlock} heading={textBlock.heading && { ...textBlock.heading, size: { s: 'display-sm', l: 'display-xl' } }} />
+		<div class="ads-cover__text-block" data-reveal-group={reveal}>
+			<div class="ads-cover__logo" role="img" aria-label="Wortise Ads" style={{ backgroundImage: `url(${adsLogo.src})` }} data-reveal-item={reveal}></div>
+			<TextBlock {...textBlock} heading={textBlock.heading && { ...textBlock.heading, size: { s: 'display-sm', l: 'display-xl' } }} revealGroup={false} />
 		</div>
 	</div>
 </section>
