@@ -14,7 +14,7 @@ const groups = dictionary.groups.filter(({ terms }) => terms.length > 0);
 const letters = groups.map(({ letter }) => letter);
 ---
 
-<div class="glossary-index" data-glossary-index>
+<div class="glossary-index hide-fixed-header" data-glossary-index>
 	<GlossaryIntro {...content.intro} />
 	<div class="glossary-index__letter-nav" data-glossary-letter-nav-wrapper>
 		<GlossaryLetterNav {...content.letterNav} letters={letters} />

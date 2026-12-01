@@ -1,0 +1,78 @@
+.advertisers-audience-demo
+{
+	isolation: isolate;
+	padding-block: var(--spacing-64);
+	position: relative;
+
+	&::before
+	{
+		background: url('../../../assets/pages/glossary/particles.png') center bottom / cover no-repeat;
+		content: '';
+		height: 320px;
+		left: 0;
+		opacity: .1;
+		pointer-events: none;
+		position: absolute;
+		right: 0;
+		top: 0;
+		z-index: -1;
+	}
+
+	&__inner
+	{
+		--global-item-gap: var(--spacing-32);
+	}
+
+	&__text-block
+	{
+		--description-color: var(--color-text-muted);
+		--description-line-height: 1.25;
+		--eyebrow-text-transform: none;
+		--text-block-description-margin-inline: auto;
+		--text-block-description-max-width: 665px;
+		--text-block-gap: var(--spacing-12);
+		--text-block-intro-gap: var(--spacing-12);
+
+		max-width: 665px;
+	}
+
+	&__frame
+	{
+		border: var(--spacing-4) solid var(--color-border-subtle);
+		border-radius: var(--radius-normal);
+		overflow: hidden;
+		width: 100%;
+	}
+
+	&__embed
+	{
+		border: 0;
+		display: block;
+		height: 680px;
+		width: 100%;
+	}
+}
+
+@include l
+{
+	.advertisers-audience-demo
+	{
+		padding-block: calc(2 * var(--spacing-64));
+
+		&__inner
+		{
+			--global-item-gap: var(--spacing-48);
+		}
+
+		&__frame
+		{
+			border-width: var(--spacing-8);
+		}
+
+		&__embed
+		{
+			aspect-ratio: 1033 / 426; // sass-lint:disable-line no-misspelled-properties
+			height: auto;
+		}
+	}
+}

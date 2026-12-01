@@ -1239,6 +1239,13 @@
       "eyebrow": "string",
       "title": "string"
     },
+    "audienceDemo": {
+      "eyebrow": "string",
+      "title": "string",
+      "description": "string",
+      "frameTitle": "string",
+      "button": "string"
+    },
     "callToAction": {
       "title": "string",
       "description": "string",

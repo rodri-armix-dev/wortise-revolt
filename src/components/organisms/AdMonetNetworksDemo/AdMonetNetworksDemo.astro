@@ -83,7 +83,7 @@ function particleStyles(particle: (typeof texturedParticles)[number]) {
 	)}
 
 	{/* The sticky stage starts with the overview, followed by shared format layers. */}
-	<div class="networks-scroll__track" style={`--networks-scroll-format-count: ${items.length};`} data-phone-bounce={firstFormat ? '' : undefined}>
+	<div class="networks-scroll__track hide-fixed-header" style={`--networks-scroll-format-count: ${items.length};`} data-phone-bounce={firstFormat ? '' : undefined}>
 		{firstFormat && (
 			<Fragment>
 				<span class="networks-scroll__bounce-marker networks-scroll__bounce-marker--appearance" data-bounce-marker="appearance" aria-hidden="true"></span>

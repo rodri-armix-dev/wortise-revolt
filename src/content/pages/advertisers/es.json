@@ -66,6 +66,13 @@
     "eyebrow": "Anunciantes",
     "title": "*Empresas globales que* ya confían en nosotros"
   },
+  "audienceDemo": {
+    "eyebrow": "creador de audiencias",
+    "title": "*Accede a un avanzado*\ncreador de creatividades\npara tu campaña",
+    "description": "Prueba nuestro creador de audiencias mientras seleccionas un país, aplicaciones que tu servicio o producto necesita, género, entre otros datos de segmentación.",
+    "frameTitle": "Demo del creador de audiencias de Wortise",
+    "button": "Contactar al equipo"
+  },
   "callToAction": {
     "title": "¿Listo para descubrir clientes gracias a los anuncios de Wortise?",
     "description": "Comienza a crear tu campaña hoy",

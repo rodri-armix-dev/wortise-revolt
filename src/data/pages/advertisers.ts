@@ -13,7 +13,7 @@ import { footerCTAVisuals } from '../footer-cta';
 import type { ModulesPageData } from './page.types';
 
 const contentES = readContent(rawES, 'pages/advertisers/es');
-const { cases } = contentES;
+const { audienceDemo, cases } = contentES;
 const creatives = {
 	vanish: { src: vanishImage, variant: 'efficiency' },
 	armani: { src: armaniImage, variant: 'creative' },
@@ -82,6 +82,27 @@ export const advertisersPageData = {
 					alignment: 'center',
 					eyebrow: { label: contentES.clients.eyebrow },
 					heading: { html: headingHtml(contentES.clients.title), tag: 'h2', size: { s: 'title-lg', l: 'display-md' } },
+				},
+			},
+		}, {
+			type: 'advertisers-audience-demo',
+			props: {
+				textBlock: {
+					alignment: 'center',
+					eyebrow: { label: audienceDemo.eyebrow },
+					heading: { html: headingHtml(audienceDemo.title), tag: 'h2', size: { s: 'title-md', l: 'display-md' } },
+					description: { html: descriptionHtml(audienceDemo.description) },
+				},
+				demo: {
+					src: 'https://advertiser.wortise.com/create-audience-demo',
+					title: audienceDemo.frameTitle,
+				},
+				action: {
+					label: audienceDemo.button,
+					variant: 'primary-special',
+					size: 'large',
+					get href(): string | undefined { return getPagePath('es', 'contact'); },
+					get disabled(): boolean { return !this.href; },
 				},
 			},
 		}],

@@ -424,6 +424,7 @@
 	{
 		:global(html:not([data-workshop-reduce]):has([data-ads-snap-active]:not([data-ads-snap-suspended]))) // sass-lint:disable-line force-pseudo-nesting
 		{
+			scroll-padding-block-start: 0; // sass-lint:disable-line no-misspelled-properties
 			scroll-snap-type: y mandatory; // sass-lint:disable-line no-misspelled-properties
 		}
 	}

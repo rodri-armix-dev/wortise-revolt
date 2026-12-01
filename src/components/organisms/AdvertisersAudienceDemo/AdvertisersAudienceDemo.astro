@@ -1,0 +1,29 @@
+---
+import type { ComponentProps } from 'astro/types';
+import Button from '../../atoms/Button/Button.astro';
+import TextBlock from '../../molecules/TextBlock/TextBlock.astro';
+
+export interface Props {
+	textBlock: ComponentProps<typeof TextBlock>;
+	demo: { src: string; title: string };
+	action: ComponentProps<typeof Button>;
+}
+
+const { textBlock, demo, action } = Astro.props;
+---
+
+<section class="advertisers-audience-demo">
+	<div class="advertisers-audience-demo__inner global-inner">
+		<div class="advertisers-audience-demo__text-block">
+			<TextBlock {...textBlock} />
+		</div>
+		<div class="advertisers-audience-demo__frame">
+			<iframe class="advertisers-audience-demo__embed" src={demo.src} title={demo.title} loading="lazy"></iframe>
+		</div>
+		<Button {...action} />
+	</div>
+</section>
+
+<style lang="scss">
+	@use './advertisers-audience-demo';
+</style>

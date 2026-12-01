@@ -4,10 +4,11 @@ import Logo from '../../atoms/Logo/Logo.astro';
 import LangMenu from '../../molecules/LangMenu/LangMenu.astro';
 
 export interface Props {
+	class?: string;
 	variant?: 'full' | 'compact';
 }
 
-const { variant = 'full' } = Astro.props;
+const { class: className, variant = 'full' } = Astro.props;
 const fullComponents = variant === 'full' ? await Promise.all([
 	import('../../molecules/MainMenu/MainMenu.astro'),
 	import('../../molecules/MobileMenu/MobileMenu.astro'),
@@ -16,7 +17,7 @@ const MainMenu = fullComponents?.[0].default;
 const MobileMenu = fullComponents?.[1].default;
 ---
 
-<header class:list={['header', { 'header--compact': variant === 'compact' }]} data-header>
+<header class:list={['header', className, { 'header--compact': variant === 'compact' }]} data-header>
 	<div class="header__inner global-inner">
 		<div class="header__logo">
 			<Logo />

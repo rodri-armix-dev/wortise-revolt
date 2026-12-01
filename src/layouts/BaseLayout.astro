@@ -41,7 +41,7 @@ const CTAComponent = site.includeFooterCTA && footerCTA ? (await import('../comp
 		</script>
 	</head>
 	<body class="base-layout">
-		<Header {...site.header} />
+		<Header {...site.header} class="header--fixed" />
 		<main class:list={['base-layout__main', { 'base-layout__main--header-overlay': headerOverlay }]} id="main-content">
 			<slot />
 		</main>

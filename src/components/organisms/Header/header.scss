@@ -10,6 +10,24 @@
 	position: absolute;
 	z-index: 30;
 
+	&--fixed
+	{
+		--mobile-menu-header-offset: var(--layout-header-height);
+		position: fixed;
+		transition: transform .35s ease, visibility .35s;
+
+		&[data-scrolled]
+		{
+			background: var(--color-background-page);
+		}
+
+		&[data-hide-for-section]
+		{
+			transform: translateY(-100%);
+			visibility: hidden;
+		}
+	}
+
 	&__inner
 	{
 		--global-item-gap: 0;
@@ -38,6 +56,17 @@
 		{
 			gap: var(--spacing-16);
 			width: auto;
+		}
+	}
+}
+
+@media (prefers-reduced-motion: reduce)
+{
+	.header
+	{
+		&--fixed
+		{
+			transition: none;
 		}
 	}
 }

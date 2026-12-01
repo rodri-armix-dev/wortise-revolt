@@ -6,6 +6,7 @@ import type ContactSection from '../../organisms/ContactSection/ContactSection.a
 import type LogoMarquee from '../../molecules/LogoMarquee/LogoMarquee.astro';
 import type Hero from '../../organisms/Hero/Hero.astro';
 import type AdsCover from '../../organisms/AdsCover/AdsCover.astro';
+import type AdvertisersAudienceDemo from '../../organisms/AdvertisersAudienceDemo/AdvertisersAudienceDemo.astro';
 import type AdvertisersClients from '../../organisms/AdvertisersClients/AdvertisersClients.astro';
 import type AdvertisersCover from '../../organisms/AdvertisersCover/AdvertisersCover.astro';
 import type DevelopersCover from '../../organisms/DevelopersCover/DevelopersCover.astro';
@@ -28,6 +29,7 @@ export interface ModulePropsByType {
 	'contact-section': ComponentProps<typeof ContactSection>;
 	hero: ComponentProps<typeof Hero>;
 	'ads-cover': ComponentProps<typeof AdsCover>;
+	'advertisers-audience-demo': ComponentProps<typeof AdvertisersAudienceDemo>;
 	'advertisers-clients': ComponentProps<typeof AdvertisersClients>;
 	'advertisers-cover': ComponentProps<typeof AdvertisersCover>;
 	'developers-cover': ComponentProps<typeof DevelopersCover>;
@@ -88,6 +90,11 @@ const { modules, locale } = Astro.props;
 			}
 			const { default: AdsSections } = await import('../../organisms/AdsSections/AdsSections.astro');
 			return <AdsSections {...module.props} />;
+		}
+
+		if (module.type === 'advertisers-audience-demo') {
+			const { default: AdvertisersAudienceDemo } = await import('../../organisms/AdvertisersAudienceDemo/AdvertisersAudienceDemo.astro');
+			return <AdvertisersAudienceDemo {...module.props} />;
 		}
 
 		if (module.type === 'advertisers-clients') {

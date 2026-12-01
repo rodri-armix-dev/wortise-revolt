@@ -50,7 +50,7 @@ const screens = panels.map(({ image }, index) => ({
 		</div>
 	)}
 	{first && (
-		<div class:list={['home-scroll__track', { 'home-scroll__track--animated': items.length === 3 }]} data-phone-bounce={items.length === 3 ? '' : undefined}>
+		<div class:list={['home-scroll__track', items.length === 3 && ['home-scroll__track--animated', 'hide-fixed-header']]} data-phone-bounce={items.length === 3 ? '' : undefined}>
 			{items.length === 3 && (
 				<div class="home-scroll__markers" aria-hidden="true">
 					<span class="home-scroll__marker home-scroll__marker--appearance" data-bounce-marker="appearance"></span>

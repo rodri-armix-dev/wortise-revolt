@@ -43,7 +43,7 @@
 		gap: 15px;
 		inset-block-start: calc(100% + 1px);
 		inset-inline: 0;
-		max-height: calc(100dvh - 72px);
+		max-height: calc(100dvh - var(--mobile-menu-header-offset, 72px));
 		overflow-y: auto;
 		padding: var(--spacing-24) var(--spacing-24) 28px;
 		position: absolute;
